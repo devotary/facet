@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview Garry’s Mod Derma layouts from Lua in your browser.">
+  <title>Facet · Derma Preview</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="derma.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> facet<span class="brand-divider"></span><span class="brand-context">Derma tools</span></div>
+      <a href="https://wiki.facepunch.com/gmod/Introduction_To_Using_Derma">Derma docs <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Derma Preview<span>.</span></h1>
+      <p>Paste Garry’s Mod UI code and see the layout as you type.</p>
+    </div>
+    <div class="workspace">
+      <section class="card editor-card" aria-labelledby="editor-title">
+        <header class="toolbar">
+          <h2 id="editor-title"><span class="tool-icon" aria-hidden="true">&lt;/&gt;</span> Lua source</h2>
+          <button id="example" class="toolbar-button" type="button">Load example</button>
+        </header>
+        <div class="editor" id="editor">
+          <pre id="gutter" class="gutter" aria-hidden="true"></pre>
+          <div class="code-area">
+            <pre id="highlight" class="highlight" aria-hidden="true"></pre>
+            <textarea id="source" aria-label="Derma Lua source" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+          </div>
+        </div>
+        <div class="statusbar"><span id="status" role="status"></span><span id="line-count"></span></div>
+        <div id="diagnostics" class="diagnostics" hidden></div>
+      </section>
+      <section class="card preview-card" aria-labelledby="preview-title">
+        <header class="toolbar">
+          <h2 id="preview-title"><span class="tool-icon screen-icon" aria-hidden="true"></span> Preview</h2>
+          <label class="resolution"><span>Viewport</span>
+            <select id="resolution" aria-label="Preview viewport size">
+              <option value="640x480">640 × 480</option>
+              <option value="800x600">800 × 600</option>
+              <option value="1280x720">1280 × 720</option>
+              <option value="1920x1080">1920 × 1080</option>
+            </select>
+          </label>
+        </header>
+        <div class="stage" id="stage">
+          <div class="viewport-clip" id="viewport-clip"><div id="viewport" class="viewport"></div></div>
+          <p class="empty" id="empty" hidden>Add a panel with <code>vgui.Create</code> to start.</p>
+        </div>
+        <div class="statusbar"><span><span class="live-dot" aria-hidden="true"></span> Live preview</span><span id="panel-count"></span></div>
+      </section>
+    </div>
+    <footer>
+      <span>Supports frames, panels, buttons, labels, and scroll panels.</span>
+      <span>Approximate layout · Garry’s Mod Lua</span>
+    </footer>
+  </main>
+</body>
+</html>
