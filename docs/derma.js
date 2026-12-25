@@ -124,14 +124,14 @@ const Derma = (() => {
         for (const word of words) blockDepth = Math.max(0, blockDepth + (word === 'end' || word === 'until' ? -1 : 1));
         continue;
       }
-      const match = text.match(/^(?:(?:local\s+)?([a-z_]\w*)\s*=\s*)?(?:vgui\s*\.\s*(Create)|([a-z_]\w*)\s*:\s*([a-z_]\w*))\s*\(([\s\S]*)\)$/i);
+      const match = text.match(/^(?:(?:local\s+)?([a-z_]\w*)\s*=\s*)?(?:vgui\s*\.\s*(Create)|([a-z_]\w*)\s*:\s*(?:(GetCanvas)\s*\(\s*\)\s*:\s*)?([a-z_]\w*))\s*\(([\s\S]*)\)$/i);
       if (!match) {
         warn('Unsupported Lua statement.');
         continue;
       }
-      const [, alias, create, receiver, method, raw] = match;
+      const [, alias, create, receiver, canvas, method, raw] = match;
       const args = argumentsOf(raw);
-      if (create || method === 'Add') {
+      if (create || (method === 'Add' && !canvas)) {
         const [type, rootParent] = args;
         const parentName = create ? rootParent : receiver;
         const parent = parentName && parentName !== 'nil' ? aliases.get(parentName) : null;
@@ -143,13 +143,20 @@ const Derma = (() => {
           const kind = string(type);
           const [width, height] = defaults[kind];
           const node = { kind, width, height, x: 0, y: 0, z: 0, children: [], visible: true, close: true,
-            dock: 'NODOCK', margin: [0, 0, 0, 0], padding: kind === 'DFrame' ? [5, 25, 5, 5] : [0, 0, 0, 0] };
+            dock: 'NODOCK', margin: [0, 0, 0, 0], padding: kind === 'DFrame' ? [5, 29, 5, 5] : [0, 0, 0, 0] };
           (parent ? parent.children : roots).push(node);
           if (alias) aliases.set(alias, node);
         }
-      } else if (!aliases.has(receiver)) {
+        continue;
+      }
+      const node = aliases.get(receiver);
+      if (!node) {
         warn(`Unknown panel ${receiver}.`);
-      } else if (alias || !apply(aliases.get(receiver), method, args)) {
+      } else if (canvas && (node.kind !== 'DScrollPanel' || method !== 'DockPadding')) {
+        warn('GetCanvas() supports DockPadding on a DScrollPanel.');
+      } else if (node.kind === 'DScrollPanel' && method === 'DockPadding' && !canvas) {
+        warn('Use GetCanvas():DockPadding to pad the contents of a DScrollPanel.');
+      } else if (alias || !apply(node, method, args)) {
         warn(`${method} or its arguments are unsupported.`);
       }
     }

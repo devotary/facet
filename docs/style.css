@@ -69,19 +69,21 @@ h2 { display: flex; align-items: center; gap: 10px; font-size: .925rem; margin: 
 .diagnostics button:hover { text-decoration: underline; }
 .stage { position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle, #555957 1px, transparent 1px) 0 0 / 16px 16px, #202324; }
 .viewport-clip { position: relative; background: #242829; border: 1px solid #45494a; box-sizing: content-box; box-shadow: 0 8px 25px #0c0e1050; }
-.viewport { position: relative; overflow: hidden; transform-origin: top left; font: 13px Arial, sans-serif; }
+.viewport { position: relative; overflow: hidden; transform-origin: top left; font: 14px/1 'DejaVu Sans', Tahoma, sans-serif; }
 .empty { position: absolute; padding: 10px 16px; color: #c4c7c3; background: #242829; border-radius: 4px; }
-.widget { position: absolute; overflow: hidden; color: #e3e6df; }
-.frame { background: #353935; border-radius: 6px; box-shadow: inset 0 0 0 1px #5d6259, 0 8px 24px #131713ab; }
-.frame-title { position: relative; z-index: 1; height: 25px; display: flex; align-items: center; padding: 0 9px; background: #414740; border-bottom: 1px solid #565e52; font-weight: bold; }
-.frame-close { margin-left: auto; padding: 0; line-height: 16px; width: 20px; font-size: 15px; background: transparent; border: 0; color: #e3e6df; cursor: pointer; }
+.widget { position: absolute; overflow: hidden; color: #f1f2f3; }
+.frame { background: #686c72; border-radius: 6px; box-shadow: inset 0 0 0 1px #a1a4a8, 0 8px 24px #131713ab; }
+.frame-title { position: relative; z-index: 1; height: 24px; display: flex; align-items: center; padding: 0 9px; background: #545962; border-bottom: 1px solid #434852; font-size: 12px; }
+.frame-close { margin-left: auto; padding: 0; line-height: 16px; width: 20px; font-size: 15px; background: transparent; border: 0; color: inherit; cursor: pointer; }
 .frame-close:hover { color: #ffbd93; }
 .inner { position: absolute; inset: 0; }
-.panel { background: #464c43; border-radius: 3px; }
-.widget-button { display: grid; place-items: center; border: 1px solid #727a6c; border-radius: 3px; background: linear-gradient(#60695b, #4c5549); font: inherit; padding: 1px 4px; }
-.widget-button:hover { background: #687461; }
+.panel { background: #565b63; border-radius: 3px; }
+.widget-button { display: grid; place-items: center; border: 1px solid #a3a8af; border-radius: 3px; background: linear-gradient(#f1f3f5, #d4d9df); color: #252a30; font: inherit; padding: 1px 4px; white-space: pre; }
+.widget-button:hover { background: #f5f7fa; }
 .widget-label { display: flex; align-items: center; white-space: nowrap; }
-.widget-scroll { overflow-y: auto; overflow-x: hidden; background: #292f2a; box-shadow: inset 0 0 0 1px #4d564c; scrollbar-color: #737e6e #303530; }
+.derma-large { font: 500 32px/1 Roboto, Arial, sans-serif; }
+.derma-bold { font-weight: 800; }
+.widget-scroll { overflow-y: auto; overflow-x: hidden; background: transparent; scrollbar-color: #adafb4 #545962; }
 .widget-scroll > .inner { position: relative; inset: auto; }
 footer { display: flex; justify-content: space-between; gap: 12px; padding-block: 17px 22px; color: #a0a4a0; font-size: .8rem; }
 @media (max-width: 900px) {

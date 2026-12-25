@@ -19,7 +19,7 @@ join:DockMargin(0, 9, 0, 0)
 
 local servers = frame:Add("DScrollPanel")
 servers:Dock(FILL)
-servers:DockPadding(6, 6, 6, 6)
+servers:GetCanvas():DockPadding(6, 6, 6, 6)
 
 local first = servers:Add("DButton")
 first:SetText("Construct Playground       ·       12 / 24")
@@ -104,10 +104,10 @@ function drawWidgets(container, boxes) {
       left: `${box.x}px`, top: `${box.y}px`, width: `${box.width}px`, height: `${box.height}px`,
       color: box.color || '', background: box.background || '',
     });
-    if (box.font === 'DermaLarge') widget.style.fontSize = '21px';
-    if (box.font === 'DermaDefaultBold') widget.style.fontWeight = 'bold';
+    if (box.font === 'DermaLarge') widget.classList.add('derma-large');
+    if (box.font === 'DermaDefaultBold') widget.classList.add('derma-bold');
     if (box.kind === 'DFrame') {
-      const title = element('div', 'frame-title', box.title ?? 'Untitled');
+      const title = element('div', 'frame-title', box.title ?? 'Window');
       if (box.close) {
         const close = element('button', 'frame-close', '×');
         close.type = 'button';
