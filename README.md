@@ -1,6 +1,4 @@
 # facet
-Discord bot.
-
 ## Derma Preview
 
 Open `docs/index.html` in a browser. The page loads a sample server browser and updates the preview as you edit the Lua. Click a warning to select its source line.
